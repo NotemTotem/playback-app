@@ -14,9 +14,9 @@ The types of panes are:
 - Highlighted songs; perhaps recommendations, highly rated songs, or top songs
 - Highlighted albums; same as above, but with albums
 - Highlighted artists; same as above, but with artists
-- Playlists; a list, grid, or carousel of playlists
-- Genres; a list of genres
-- Explore library; a list of randomly selected albums from the library
+- Playlists; a table, grid, or carousel of playlists
+- Genres; a table of genres
+- Explore library; a table of randomly selected albums from the library
 - Recently played; tracks that were most recently played
 - Recently released; the most recently released albums
 - Curated collections; playlists of similar songs (in terms of mood and genre)
@@ -35,10 +35,10 @@ Displays the user's library of albums.
 Displays the user's library of tracks.
 
 ## Artists
-Displays the user's library of artists. They should have the ability to list the artists, album artists (default option), or composers, based on track metadata.
+Displays the user's library of artists. They should have the ability to table the artists, album artists (default option), or composers, based on track metadata.
 
 ## Genres
-Displays a list of the user's genres, also including the number of unique tracks, albums, and artists in each genre.
+Displays a table of the user's genres, also including the number of unique tracks, albums, and artists in each genre.
 
 ## Playlists
 Displays the user's library of playlists.
@@ -54,9 +54,6 @@ The statistics to be displayed to the user are:
 - Number of albums listened to
 - Top artists
 - Number of artists listened to
-- Distinct tracks
-- Distinct albums
-- Distinct artists
 - Listening fingerprint (like Last.fm)
 	- Concentration (how long you spend listening to your favourite artists)
 	- Replay rate (how often you replay your favourite tracks)
@@ -87,8 +84,8 @@ The background can either be based on the album cover colours or some colours as
 # Customisation and Style Rules
 Most elements of the UI is to be coloured using a primary colour, a secondary colour, and a tertiary colour, which the user should be able to select. Text has its own primary, secondary, and tertiary colours which the user should also be able to select.
 
-Any time there is a collection of songs, albums, or artists, it should be viewable in either list format (each item gets its own row, with relevant metadata displayed alongside it in different columns), grid format (items are placed in a row-column format), or carousel format (each item is displayed alone, with the user being able to scroll through them).\
-For the list format, the user should be able to customise what columns of information are displayed alongside the item, and they should also be able to style basic parts of the list (e.g. adding visible line breaks, alternating row colour). Lists can also either be in a scroll or paginated format.\
+Any time there is a collection of songs, albums, or artists, it should be viewable in either table format (each item gets its own row, with relevant metadata displayed alongside it in different columns), grid format (items are placed in a row-column format), or carousel format (each item is displayed alone, with the user being able to scroll through them).\
+For the table format, the user should be able to customise what columns of information are displayed alongside the item, and they should also be able to style basic parts of the table (e.g. adding visible line breaks, alternating row colour). tables can also either be in a scroll or paginated format.\
 For the grid format, the user should be able to customise what metadata is shown in each grid cell, and they should be able to style basic parts of the grid (e.g. adding visible cell lines, alternating cell colour). All grid cells must be the same size. Grids can also either be in a scroll or paginated format.\
 For the carousel format, the user should be able to customise what metadata is shown for each item. The should be able to scroll by either side scrolling with the mouse or by using arrow buttons on either side of the carousel.\
 Collections of songs, albums, and artists should also always have the option to filter, to sort, and to search the collection.\
