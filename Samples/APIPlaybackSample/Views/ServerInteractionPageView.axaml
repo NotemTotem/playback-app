@@ -1,0 +1,60 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+			 xmlns:vm="using:APIPlaybackSample.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+			 x:CompileBindings="True"
+             x:Class="APIPlaybackSample.Views.ServerInteractionPageView"
+			 x:DataType="vm:ServerInteractionPageViewModel">
+
+	<Grid>
+
+		<StackPanel Orientation="Horizontal">
+
+			<StackPanel Orientation="Vertical">
+				<Button Content="Get Licence" Command="{Binding OS_GetLicenseCommand}" />
+				<Button Content="Get Token Info" Command="{Binding OS_TokenInfoCommand}" />
+				<Button Content="Get OpenSubsonic Extensions" Command="{Binding OS_GetOpenSubsonicExtensionsCommand}" />
+
+				<Separator />
+
+				<StackPanel Orientation="Horizontal">
+					<TextBox PlaceholderText="Enter number of random songs (for Subsonic)" Text="{Binding os_RandomSongCount}" />
+					<Button Content="Get Random Songs" Command="{Binding OS_GetRandomSongsCommand}" CommandParameter="{Binding os_RandomSongCount}" />
+				</StackPanel>
+
+				<StackPanel Orientation="Horizontal">
+					<TextBox PlaceholderText="Enter number of random songs (for Jellyfin)" Text="{Binding jf_RandomSongCount}" />
+					<Button Content="Get Random Songs" Command="{Binding JF_GetRandomSongsCommand}" CommandParameter="{Binding jf_RandomSongCount}" />
+				</StackPanel>
+			</StackPanel>
+			
+			<TextBlock Text="{Binding OutputMessage}" 
+					   IsVisible="{Binding OutputMessage, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+			
+			<StackPanel Orientation="Vertical">
+				<ItemsControl ItemsSource="{Binding History}" IsVisible="{Binding !!History.Count}" />
+				<Separator IsVisible="{Binding !!History.Count}" />
+				<TextBlock Text="{Binding CurrentlyPlaying}" IsVisible="{Binding CurrentlyPlaying, Converter={x:Static ObjectConverters.IsNotNull}}" />
+				<Separator IsVisible="{Binding CurrentlyPlaying, Converter={x:Static ObjectConverters.IsNotNull}}" />
+				<ItemsControl ItemsSource="{Binding Queue}" />
+
+				<Separator />
+			</StackPanel>
+
+			<StackPanel Orientation="Vertical" HorizontalAlignment="Center">
+				<Image Source="{Binding CoverArt}" IsVisible="{Binding CoverArt, Converter={x:Static ObjectConverters.IsNotNull}}" />
+
+				<StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+					<Button Content="Previous" Command="{Binding ReturnTrackCommand}" />
+					<Button Content="Play/Pause" Command="{Binding PlayPauseAudioCommand}" />
+					<Button Content="Next" Command="{Binding SkipTrackCommand}" />
+				</StackPanel>
+			</StackPanel>
+
+		</StackPanel>
+
+	</Grid>
+
+</UserControl>

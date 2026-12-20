@@ -1,0 +1,98 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+			 xmlns:vm="using:APIPlaybackSample.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+			 x:CompileBindings="True"
+             x:Class="APIPlaybackSample.Views.ServerLogInPageView"
+			 x:DataType="vm:ServerLogInPageViewModel">
+
+	<!-- We use a Grid here for better space management -->
+	<Grid HorizontalAlignment="Stretch"
+       	  VerticalAlignment="Stretch"
+		  ColumnDefinitions="10*, 80*, 10*">
+
+		<StackPanel Grid.Column="1"
+					Orientation="Vertical"
+					HorizontalAlignment="Center" VerticalAlignment="Center">
+
+				<!-- Credentials -->
+				<TextBlock Text="Please connect to your media server." />
+				<ComboBox ItemsSource="{Binding ServerOptions}"
+						SelectedItem="{Binding SelectedServerOption}" />
+
+				<!-- Choose the content depending on the selected server -->
+				<ContentControl Content="{Binding SelectedServerOption}">
+					<ContentControl.DataTemplates>
+
+						<vm:ClientTemplateSelector>
+							<DataTemplate x:Key="OpenSubsonic">
+								<TabControl Name="OSTabCtrl" >
+									<TabItem Header="Password Authentication">
+										<StackPanel Orientation="Vertical" HorizontalAlignment="Center" Width="{Binding #OSTabCtrl.Bounds.Width}">
+											<TextBox HorizontalAlignment="Center" MinWidth="{Binding #OSTabCtrl.Bounds.Width}" Text="{Binding $parent[UserControl].DataContext.ServerState.ServerUrl}" PlaceholderText="Server URL" />
+											<TextBox HorizontalAlignment="Center" MinWidth="{Binding #OSTabCtrl.Bounds.Width}" Text="{Binding $parent[UserControl].DataContext.ServerState.Username}" PlaceholderText="Username" />
+											<TextBox HorizontalAlignment="Center" MinWidth="{Binding #OSTabCtrl.Bounds.Width}" Text="{Binding $parent[UserControl].DataContext.ServerState.Password}" PlaceholderText="Password" PasswordChar="●" />
+											<Button HorizontalAlignment="Center" MinWidth="{Binding #OSTabCtrl.Bounds.Width}" Content="Connect to server" Command="{Binding $parent[UserControl].DataContext.OS_AuthPasswordCommand}" />
+											<Button HorizontalAlignment="Center" MinWidth="{Binding #OSTabCtrl.Bounds.Width}" Content="Dev log in" Command="{Binding $parent[UserControl].DataContext.DevLogInCommand}" />
+											<TextBlock HorizontalAlignment="Center" Width="{Binding #OSTabCtrl.Bounds.Width}" Text="{Binding $parent[UserControl].DataContext.ErrorMessage}"
+													IsVisible="{Binding $parent[UserControl].DataContext.ErrorMessage, 
+																Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+													TextWrapping="Wrap" />
+										</StackPanel>
+									</TabItem>
+
+									<TabItem Header="API Key Authentication">
+										<StackPanel Orientation="Vertical" HorizontalAlignment="Center" MinWidth="{Binding #OSTabCtrl.Bounds.Width}">
+											<TextBox HorizontalAlignment="Center" MinWidth="{Binding #OSTabCtrl.Bounds.Width}" Text="{Binding $parent[UserControl].DataContext.ServerState.ServerUrl}" PlaceholderText="Server URL" />
+											<TextBox HorizontalAlignment="Center" MinWidth="{Binding #OSTabCtrl.Bounds.Width}" Text="{Binding $parent[UserControl].DataContext.ServerState.ApiKey}" PlaceholderText="API Key" />
+											<Button HorizontalAlignment="Center" MinWidth="{Binding #OSTabCtrl.Bounds.Width}" Content="Connect to server" Command="{Binding $parent[UserControl].DataContext.OS_AuthAPIKeyCommand}" />
+											<TextBlock HorizontalAlignment="Center" Width="{Binding #OSTabCtrl.Bounds.Width}" Text="{Binding $parent[UserControl].DataContext.ErrorMessage}"
+													IsVisible="{Binding $parent[UserControl].DataContext.ErrorMessage, 
+																Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+													TextWrapping="Wrap" />
+										</StackPanel>
+									</TabItem>
+								</TabControl>
+							</DataTemplate>
+
+							<DataTemplate x:Key="Jellyfin">
+								<TabControl Name="JFTabCtrl" >
+									<TabItem Header="Password Authentication">
+										<StackPanel Orientation="Vertical" HorizontalAlignment="Center" Width="{Binding #JFTabCtrl.Bounds.Width}">
+											<TextBox HorizontalAlignment="Center" MinWidth="{Binding #JFTabCtrl.Bounds.Width}" Text="{Binding $parent[UserControl].DataContext.ServerState.ServerUrl}" PlaceholderText="Server URL" />
+											<TextBox HorizontalAlignment="Center" MinWidth="{Binding #JFTabCtrl.Bounds.Width}" Text="{Binding $parent[UserControl].DataContext.ServerState.Username}" PlaceholderText="Username" />
+											<TextBox HorizontalAlignment="Center" MinWidth="{Binding #JFTabCtrl.Bounds.Width}" Text="{Binding $parent[UserControl].DataContext.ServerState.Password}" PlaceholderText="Password" PasswordChar="●" />
+											<Button HorizontalAlignment="Center" MinWidth="{Binding #JFTabCtrl.Bounds.Width}" Content="Connect to server" Command="{Binding $parent[UserControl].DataContext.JF_AuthPasswordCommand}" />
+											<Button HorizontalAlignment="Center" MinWidth="{Binding #JFTabCtrl.Bounds.Width}" Content="Dev log in" Command="{Binding $parent[UserControl].DataContext.DevLogInCommand}" />
+											<TextBlock HorizontalAlignment="Center" Width="{Binding #JFTabCtrl.Bounds.Width}" Text="{Binding $parent[UserControl].DataContext.ErrorMessage}"
+													IsVisible="{Binding $parent[UserControl].DataContext.ErrorMessage, 
+																Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+													TextWrapping="Wrap" />
+										</StackPanel>
+									</TabItem>
+
+									<TabItem Header="API Key Authentication">
+										<StackPanel Orientation="Vertical" HorizontalAlignment="Center" MinWidth="{Binding #JFTabCtrl.Bounds.Width}">
+											<TextBox HorizontalAlignment="Center" MinWidth="{Binding #JFTabCtrl.Bounds.Width}" Text="{Binding $parent[UserControl].DataContext.ServerState.ServerUrl}" PlaceholderText="Server URL" />
+											<TextBox HorizontalAlignment="Center" MinWidth="{Binding #JFTabCtrl.Bounds.Width}" Text="{Binding $parent[UserControl].DataContext.ServerState.ApiKey}" PlaceholderText="API Key" />
+											<Button HorizontalAlignment="Center" MinWidth="{Binding #JFTabCtrl.Bounds.Width}" Content="Connect to server" Command="{Binding $parent[UserControl].DataContext.JF_AuthSecret}" />
+											<TextBlock HorizontalAlignment="Center" Width="{Binding #JFTabCtrl.Bounds.Width}" Text="{Binding $parent[UserControl].DataContext.ErrorMessage}"
+													IsVisible="{Binding $parent[UserControl].DataContext.ErrorMessage, 
+																Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+													TextWrapping="Wrap" />
+										</StackPanel>
+									</TabItem>
+								</TabControl>
+							</DataTemplate>
+						</vm:ClientTemplateSelector>
+						
+					</ContentControl.DataTemplates>
+				</ContentControl>
+
+			</StackPanel>
+
+	</Grid>
+
+</UserControl>
