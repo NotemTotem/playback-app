@@ -1,0 +1,11 @@
+﻿<Solution>
+  <Project Path="VarietyAudioPlayerSample.Android/VarietyAudioPlayerSample.Android.csproj">
+    <Deploy />
+  </Project>
+  <Project Path="VarietyAudioPlayerSample.Browser/VarietyAudioPlayerSample.Browser.csproj" />
+  <Project Path="VarietyAudioPlayerSample.Desktop/VarietyAudioPlayerSample.Desktop.csproj" />
+  <Project Path="VarietyAudioPlayerSample.iOS/VarietyAudioPlayerSample.iOS.csproj">
+    <Deploy />
+  </Project>
+  <Project Path="VarietyAudioPlayerSample/VarietyAudioPlayerSample.csproj" />
+</Solution>

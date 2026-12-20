@@ -1,0 +1,101 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+			 xmlns:vm="using:PlaybackApp.ViewModels"
+			 xmlns:dialogs="using:PlaybackApp.Models.Dialogs"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+			 x:CompileBindings="True"
+			 x:DataType="vm:DELETE_DevTestPageViewModel"
+             x:Class="PlaybackApp.Views.DELETE_DevTestPageView">
+
+	<Grid ColumnDefinitions="Auto, Auto">
+
+		<!-- Left Column - Logging into server -->
+		<Grid Grid.Column="1"
+        	  RowDefinitions="Auto, *">
+
+			<StackPanel Grid.Row="0"
+						Orientation="Vertical"
+						HorizontalAlignment="Left" VerticalAlignment="Center">
+
+				<TextBlock Text="Please connect to your media server" />
+				<ComboBox ItemsSource="{Binding ServerOptions}" SelectedItem="{Binding SelectedServerOption}" />
+
+				<!-- Choose the content depending on the selected server -->
+				<ContentControl Content="{Binding SelectedServerOption}">
+					<ContentControl.DataTemplates>
+
+						<vm:ControlTemplateSelector>
+
+							<!-- OpenSubsonic Log-In Tab -->
+							<DataTemplate x:Key="OpenSubsonic">
+
+								<StackPanel Orientation="Vertical" VerticalAlignment="Center">
+									<TextBox Text="{Binding $parent[UserControl].DataContext.ServerAddress}" PlaceholderText="Server Address (e.g. http://192.168.x.x:4533)"
+                  							 Width="{Binding $parent.Bounds.Width}" />
+									<TextBox Text="{Binding $parent[UserControl].DataContext.ClientName}" PlaceholderText="Client name"
+											 Width="{Binding $parent.Bounds.Width}" />
+									<TextBox Text="{Binding $parent[UserControl].DataContext.ProtocolVersion}" PlaceholderText="Protocol version"
+										     Width="{Binding $parent.Bounds.Width}" />
+									<TextBox Text="{Binding $parent[UserControl].DataContext.OS_Username}" PlaceholderText="Username"
+											 Width="{Binding $parent.Bounds.Width}" />
+									<TextBox Text="{Binding $parent[UserControl].DataContext.OS_Password}" PlaceholderText="Password"
+											 Width="{Binding $parent.Bounds.Width}" />
+
+									<Button Command="{Binding $parent[UserControl].DataContext.OS_AuthPasswordCommand}" 
+											Content="Log In" 
+											HorizontalAlignment="Center" Width="{Binding $parent.Bounds.Width}" />
+									<Button Command="{Binding $parent[UserControl].DataContext.OS_DevLogInCommand}" 
+											Content="Dev Log In" 
+											HorizontalAlignment="Center" Width="{Binding $parent.Bounds.Width}" />
+								</StackPanel>
+
+							</DataTemplate>
+
+							<!-- Jellyfin Log-In Tab -->
+							<DataTemplate x:Key="Jellyfin">
+
+								<StackPanel Orientation="Vertical" VerticalAlignment="Center">
+									<TextBox Text="{Binding $parent[UserControl].DataContext.ServerAddress}" PlaceholderText="Server Address (e.g. http://192.168.x.x:4533)"
+                  							 Width="{Binding $parent.Bounds.Width}" />
+									<TextBox Text="{Binding $parent[UserControl].DataContext.ClientName}" PlaceholderText="Client name"
+											 Width="{Binding $parent.Bounds.Width}" />
+									<TextBox Text="{Binding $parent[UserControl].DataContext.ProtocolVersion}" PlaceholderText="Protocol version"
+										     Width="{Binding $parent.Bounds.Width}" />
+									<TextBox Text="{Binding $parent[UserControl].DataContext.JF_Username}" PlaceholderText="Username"
+											 Width="{Binding $parent.Bounds.Width}" />
+									<TextBox Text="{Binding $parent[UserControl].DataContext.JF_Password}" PlaceholderText="Password"
+											 Width="{Binding $parent.Bounds.Width}" />
+
+									<Button Command="{Binding $parent[UserControl].DataContext.JF_AuthPasswordCommand}" 
+											Content="Log In" 
+											HorizontalAlignment="Center" Width="{Binding $parent.Bounds.Width}" />
+									<Button Command="{Binding $parent[UserControl].DataContext.JF_DevLogInCommand}" 
+											Content="Dev Log In" 
+											HorizontalAlignment="Center" Width="{Binding $parent.Bounds.Width}" />
+								</StackPanel>
+
+							</DataTemplate>
+
+						</vm:ControlTemplateSelector>
+
+					</ContentControl.DataTemplates>
+				</ContentControl>
+
+			</StackPanel>
+
+			<WindowNotificationManager Grid.Row="1"
+                              		   dialogs:DialogManager.Register="{Binding NtfCtx_LogIn}"
+									   Position="BottomLeft" />
+
+		</Grid>
+
+		<!-- Right Column - Interacting with server -->
+		<StackPanel>
+
+		</StackPanel>
+
+	</Grid>
+
+</UserControl>

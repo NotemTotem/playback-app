@@ -1,0 +1,86 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:VarietyAudioPlayerSample.ViewModels"
+			 xmlns:svd="using:VarietyAudioPlayerSample.Services.Dialog"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+			 x:CompileBindings="True"
+             x:Class="VarietyAudioPlayerSample.Views.MainView"
+             x:DataType="vm:MainViewModel"
+			 svd:DialogManager.RegisterDialog="{Binding}">
+    <Design.DataContext>
+        <!-- This only sets the DataContext for the previewer in an IDE,
+             to set the actual DataContext for runtime, set the DataContext property in code (look at App.axaml.cs) -->
+        <vm:MainViewModel />
+    </Design.DataContext>
+
+	<Grid>
+		<!-- Main Application -->
+		<Grid>
+			
+			<StackPanel Orientation="Horizontal"
+               HorizontalAlignment="Center" VerticalAlignment="Center">
+			
+			   	<!-- Select Audio Source Section -->
+				<StackPanel Orientation="Vertical"
+                	HorizontalAlignment="Left" VerticalAlignment="Center"
+					Margin="25">
+
+					<!-- Select Files -->
+					<Button Content="Select audio files" Command="{Binding SelectAudioFilesCommand}" />
+
+					<Separator />
+
+					<!-- Select Folder -->
+					<TextBlock Text="Selected Files:" />
+					<ItemsControl ItemsSource="{Binding ActiveFolderSources}" />
+					<Button Content="Select an audio folder" Command="{Binding SelectAudioFolderCommand}" />
+					<Button Content="Add audio folder files to queue" Command="{Binding AddFolderFilesToQueueCommand}" />
+				</StackPanel>
+
+			   	<!-- Audio Playback Section -->
+				<StackPanel Orientation="Vertical"
+                	HorizontalAlignment="Center" VerticalAlignment="Center"
+					Margin="25">
+					<Image Source="{Binding AudioSource.CoverImage}"
+            			Width="256" Height="256" />
+
+					<TextBlock Text="{Binding AudioSource}" />
+
+					<StackPanel Orientation="Horizontal"
+                 		HorizontalAlignment="Center" VerticalAlignment="Center">
+
+						<Button Content="Return" Command="{Binding ReturnTrackCommand}" />
+						
+						<Button Command="{Binding PlayPauseAudioCommand}">
+							<Panel>
+								<TextBlock Text="Play" IsVisible="{Binding !IsPlaying}" />
+								<TextBlock Text="Pause" IsVisible="{Binding IsPlaying}" />
+							</Panel>
+						</Button>
+
+						<Button Content="Skip" Command="{Binding SkipTrackCommand}" />
+					</StackPanel>
+				</StackPanel>
+
+				<!-- History and Queue Section -->
+				<StackPanel Orientation="Vertical"
+                	HorizontalAlignment="Right" VerticalAlignment="Center"
+					Margin="25">
+					
+					<ItemsControl ItemsSource="{Binding PlaybackHistory}" />
+					<Separator />
+
+					<TextBlock Text="{Binding AudioSource}" />
+					<Separator />
+
+					<ItemsControl ItemsSource="{Binding AudioQueue}" />
+				</StackPanel>
+
+			</StackPanel>
+		</Grid>
+
+		<!-- TODO: Overlays -->
+	</Grid>
+</UserControl>

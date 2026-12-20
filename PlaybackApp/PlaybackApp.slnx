@@ -1,0 +1,11 @@
+﻿<Solution>
+  <Project Path="PlaybackApp.Android/PlaybackApp.Android.csproj">
+    <Deploy />
+  </Project>
+  <Project Path="PlaybackApp.Browser/PlaybackApp.Browser.csproj" />
+  <Project Path="PlaybackApp.Desktop/PlaybackApp.Desktop.csproj" />
+  <Project Path="PlaybackApp.iOS/PlaybackApp.iOS.csproj">
+    <Deploy />
+  </Project>
+  <Project Path="PlaybackApp/PlaybackApp.csproj" />
+</Solution>

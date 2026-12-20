@@ -1,0 +1,11 @@
+{
+	"version": "0.2.0",
+	"configurations": [
+		{
+			"name": "Avalonia: VarietyAudioPlayerSample.Desktop",
+			"type": "dotnet",
+			"request": "launch",
+			"projectPath": "${workspaceFolder}/VarietyAudioPlayerSample.Desktop/VarietyAudioPlayerSample.Desktop.csproj"
+		}
+	]
+}

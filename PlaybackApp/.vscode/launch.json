@@ -1,0 +1,11 @@
+{
+	"version": "0.2.0",
+	"configurations": [
+		{
+			"name": "Avalonia: PlaybackApp.Desktop",
+			"type": "dotnet",
+			"request": "launch",
+			"projectPath": "${workspaceFolder}/PlaybackApp.Desktop/PlaybackApp.Desktop.csproj"
+		}
+	]
+}
